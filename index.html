@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabian Felix Nordic Market Survey</title>
+    <!-- Google fonts for elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+     <link rel="stylesheet" href="mobile-specific.css">
+     <link rel="stylesheet" href="hi.css">
+     
+     
+</head>
+<body>
+    <!-- Background video for landing and thank-you pages; hidden on survey steps via JS -->
+    <video class="background-video" autoplay loop muted playsinline>
+        <source src="assets/thankyou.mp4" type="video/mp4">
+        <!-- Fallback text -->
+        Your browser does not support the video tag.
+    </video>
+    <!-- Left expandable sidebar with navigation links -->
+   
+    <header class="site-header">
+        <!-- ===== Logo Section ===== -->
+        <div class="logo-container mb-4 fade-in-up">
+            <img src="assets/coffee-logo.png" 
+                 alt="Arabian Felix" 
+                 class="w-52 h-32 mx-auto mb-6 transition-transform duration-300 hover:scale-105">
+        </div>
+    </header>
+  
+    <main class="survey-wrapper">
+        <!-- Progress bar -->
+       
+        <!-- Section 0: Welcome (kept outside the survey form to avoid nested forms with Contact) -->
+        <section class="step active" data-step="0">
+
+            <section>
+                <!-- ===== Navigation Bar ===== -->
+                <div class="header-container">
+                    <nav class="main-navigation">
+                        <ul id="header-menu" class="menu">
+                            <li><a href="#intro"><span class="label">Begin Survey</span></a></li>
+                            <li><a href="#about"><span class="label">About us</span></a></li>
+                            <li><a href="#story-telling"><span class="label">Storytelling</span></a></li>
+                            <li><a href="#yemen"><span class="label">Why Yemeni coffee?</span></a></li>
+                            <li><a href="#contact"><span class="label">Contact</span></a></li>
+                        </ul>
+                    </nav>
+            
+                    <div class="hamburger" onclick="toggleMenu()">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                </div>
+           
+            
+            <style>
+            /* ===== Header Container ===== */
+            .header-container {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(251, 245, 239, 0.9);
+                box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+                border-radius: 0.7rem;
+                padding: 1rem 2rem;
+                width: 100%;
+                margin-top: -1rem; /* يتحكم بالمسافة بين اللوقو والشريط */
+                position: sticky; /* اجعل الشريط ثابتًا بالأعلى */
+                top: 0;
+                z-index: 1000;
+            }
+            
+            /* ===== Navigation Menu ===== */
+            .main-navigation ul {
+                list-style: none;
+                display: flex;
+                gap: 1.5rem;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .main-navigation a {
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 1rem;
+                color: #333;
+                padding: 0.5rem 1rem;
+                border-radius: 0.4rem;
+                transition: all 0.3s;
+            }
+            
+            .main-navigation a:hover {
+                color: #fff;
+                background: #ff6900;
+            }
+            
+            /* ===== Hamburger Menu ===== */
+            .hamburger {
+                display: none;
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+            
+            .hamburger .bar {
+                width: 25px;
+                height: 3px;
+                background: #333;
+                border-radius: 2px;
+            }
+            
+            /* ===== Responsive ===== */
+            @media (max-width: 768px) {
+                .main-navigation ul {
+                    display: none;
+                    flex-direction: column;
+                    background: #fff;
+                    position: absolute;
+                    top: 70px;
+                    right: 20px;
+                    padding: 1rem;
+                    border-radius: 0.5rem;
+                    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                }
+                .main-navigation ul.active {
+                    display: flex;
+                }
+                .hamburger {
+                    display: flex;
+                }
+            }
+            
+            /* ===== Smooth Scroll ===== */
+            html {
+                scroll-behavior: smooth;
+            }
+            </style>
+            
+            <script>
+            function toggleMenu() {
+                document.querySelector(".main-navigation ul").classList.toggle("active");
+               
+
+            }
+            </script>
+            </section>
+                <section id="about" class="about-section" aria-labelledby="about-heading">
+                    <h2 id="about-heading">About Arabian Felix™</h2>
+                    <p>Arabian Felix™ exists to reconnect coffee’s origin with those who seek its meaning. Our mission is to revive Yemen’s once‑sacred coffee culture through regenerative trade and authentic storytelling. We partner directly with farmers in the highlands — not as suppliers, but as stewards of land and lore — to nurture heirloom varietals cultivated at elevations of 1,800–2,600 m. Each microlot we curate is traceable to the exact village and producer, ensuring transparency and dignity from tree to cup.</p>
+                    <p>Our small, multidisciplinary team — farmers, poets, educators and mountain guides — works in unison to ensure that every shipment carries more than flavour. We deliver heritage, context and hope. Together with Nordic roasters who prize nuance and narrative, we are weaving a new model of trade rooted in respect, equity and remembrance.</p>
+                </section>
+
+                <!--ggggggggggggggggggggggggggggggg-->
+                <section id="story-telling" class="story-telling-section" aria-labelledby="story-telling-heading">
+                    <h2 id="story-telling-heading">Story telling</h2>
+                    <section id="1" class="story1">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     
+                     <section id="2" class="story2">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     
+                     
+                     <section id="3" class="story3">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     
+                     <section id="4" class="story4">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     <section id="5" class="story5">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     
+                </section>
+                     <!-- Yemen section -->
+                     <section id="yemen" class="yemen-section" aria-labelledby="yemen-heading">
+                        <h2 id="yemen-heading">Why Yemeni coffee?  &amp; Tradition</h2>
+                         
+                        
+                        <p>hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh</p>
+                        
+                        
+                    </section>
+                <!-- Contact section (standalone form; not nested inside the survey form) -->
+                <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+                    <h2 id="contact-heading">Contact Us</h2>
+                    <form name="arabian-felix-contact" method="POST" action="#" class="contact-form" autocomplete="off">
+                        <!-- FormSubmit fields for spam and formatting (handled via AJAX in script.js) -->
+                        <input type="text" name="_honey" style="display:none">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_subject" value="New Contact Message - Arabian Felix">
+                        <div class="contact-grid">
+                            <div>
+                                <label for="contact-name">Name</label>
+                                <input id="contact-name" name="name" type="text" required placeholder="Your name">
+                            </div>
+                            <div>
+                                <label for="contact-email">Email</label>
+                                <input id="contact-email" name="email" type="email" required placeholder="your@email.com">
+                            </div>
+                            <div>
+                                <label for="contact-org">Roaster / Organisation</label>
+                                <input id="contact-org" name="organisation" type="text" placeholder="Company or roastery">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" rows="5" placeholder="Tell us about your interest in Yemeni coffees..." required></textarea>
+                        </div>
+                        <div class="gdpr">
+                            <label>
+                                <input type="checkbox" name="consent" required>
+                                I consent to Arabian Felix™ storing my information for the purpose of responding to my enquiry.
+                            </label>
+                        </div>
+                        <div class="contact-actions">
+                            <button type="submit">Send message</button>
+                        </div>
+                        <div class="form-status" aria-live="polite" style="margin-top:0.75rem;color:#2e7d32;display:none;"></div>
+                    </form>
+                </section>
+              
+                <section id="intro" class="intro-section" aria-labelledby="intro-heading">
+                     <div class="intro" >
+                    <h2 class="intro-title">Survey: Assessing Interest in Yemeni Green Coffee</h2>
+                    <p class="intro-text">Luxury begins with understanding — your insights will guide us to offer selections that match your brand’s standard of excellence. As a gesture of appreciation you will receive a 10% welcome privilege on your first order and priority access to our rarest Yemeni micro‑lots.</p>
+                    <p class="intro-text">Your responses will remain confidential and will be used solely to enhance your buying experience.</p>
+                    <button type="button" class="btn primary" id="start-btn">Begin Survey</button>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Multi‑step survey form: steps 1–6 only -->
+            <form id="survey-form" 
+                name="arabian-felix-survey" 
+                method="POST" 
+                action="https://formsubmit.co/tahadeab201@gmail.com" 
+                autocomplete="off" 
+                novalidate>
+                
+                <!-- FormSubmit hidden fields -->
+                <input type="hidden" name="_captcha" value="false"> 
+                <input type="hidden" name="_next" value="https://CoffeeSurvey301.netlify.app/thankyou.html">
+    
+                <!-- Section 1: Current Coffee Sourcing Practices -->
+                <section class="step" data-step="1">
+             
+                <h2 class="section-title">1. Current Coffee Sourcing Practices</h2>
+                <div class="question">
+                    <label class="question-label">1. What is the nature of your business?</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="business_nature" value="Roastery" required> Roastery</label>
+                        <label class="option"><input type="radio" name="business_nature" value="Café (with in-house roasting)"> Café (with in‑house roasting)</label>
+                        <label class="option"><input type="radio" name="business_nature" value="Distributor"> Distributor</label>
+                        <label class="option"><input type="radio" name="business_nature" value="Other"> Other</label>
+                    </div>
+                    <!-- Text field shown when "Other" is selected -->
+                    <input type="text" name="business_nature_other" class="other-input" placeholder="Please specify" />
+                </div>
+                <div class="question">
+                    <label class="question-label">2. Do you roast your own coffee?</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="roasting" value="Yes" required> Yes</label>
+                        <label class="option"><input type="radio" name="roasting" value="No"> No</label>
+                        <label class="option"><input type="radio" name="roasting" value="Partially"> Partially (Some in-house, some outsourced)</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="question-label">3. Which countries or regions do you currently source green coffee from? <span class="small-text">(Select all that apply)</span></label>
+                    <div class="options multi">
+                        <label class="option"><input type="checkbox" name="current_sources[]" value="Yemen"> Yemen</label>
+                        <label class="option"><input type="checkbox" name="current_sources[]" value="Colombia"> Colombia</label>
+                        <label class="option"><input type="checkbox" name="current_sources[]" value="Brazil"> Brazil</label>
+                        <label class="option"><input type="checkbox" name="current_sources[]" value="Kenya"> Kenya</label>
+                        <label class="option"><input type="checkbox" name="current_sources[]" value="Ethiopia"> Ethiopia</label>
+                        <label class="option"><input type="checkbox" name="current_sources[]" value="Honduras"> Honduras</label>
+                        <label class="option"><input type="checkbox" name="current_sources[]" value="Other"> Others</label>
+                    </div>
+                    <!-- Text field shown when "Other" is selected -->
+                    <input type="text" name="current_sources_other" class="other-input" placeholder="Please specify" />
+                </div>
+                <div class="question">
+                    <label class="question-label">4. What is your average monthly volume of green coffee purchased?</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="monthly_volume" value="100kg" required> Less than 100&nbsp;kg</label>
+                        <label class="option"><input type="radio" name="monthly_volume" value="100–500kg"> 100–500&nbsp;kg</label>
+                        <label class="option"><input type="radio" name="monthly_volume" value="500–1000kg"> 500–1,000&nbsp;kg</label>
+                        <label class="option"><input type="radio" name="monthly_volume" value="1–3 tons"> 1–3&nbsp;tons</label>
+                        <label class="option"><input type="radio" name="monthly_volume" value=">3 tons"> More than 3&nbsp;tons</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="question-label">5. What percentage of your green coffee is:</label>
+                    <div class="percentage-inputs">
+                        <div class="percentage-item">
+                            <label>Single‑origin (%)</label>
+                            <input type="number" name="single_origin_pct" min="0" max="100" placeholder="0" class="pct-input">
+                        </div>
+                        <div class="percentage-item">
+                            <label>Blends (%)</label>
+                            <input type="number" name="blends_pct" min="0" max="100" placeholder="0" class="pct-input">
+                        </div>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button type="button" class="btn secondary prev-btn">Back</button>
+                    <button type="button" class="btn primary next-btn">Next</button>
+                </div>
+            </section>
+            <!-- Section 2: Decision-Making Criteria for Sourcing -->
+            <section class="step" data-step="2">
+                <h2 class="section-title">2. Decision‑Making Criteria for Sourcing</h2>
+                <div class="question rating-table">
+                    <p class="question-label">6. How important are the following factors when selecting a green coffee supplier? <span class="small-text">(1 = Not Important, 5 = Very Important)</span></p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Factor</th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>3</th>
+                                <th>4</th>
+                                <th>5</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Each row corresponds to a factor; radio groups named uniquely -->
+                            <tr>
+                                <td>Cup quality &amp; flavor</td>
+                                <td><input type="radio" name="factor_cup_quality" value="1"></td>
+                                <td><input type="radio" name="factor_cup_quality" value="2"></td>
+                                <td><input type="radio" name="factor_cup_quality" value="3"></td>
+                                <td><input type="radio" name="factor_cup_quality" value="4"></td>
+                                <td><input type="radio" name="factor_cup_quality" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td>Consistency</td>
+                                <td><input type="radio" name="factor_consistency" value="1"></td>
+                                <td><input type="radio" name="factor_consistency" value="2"></td>
+                                <td><input type="radio" name="factor_consistency" value="3"></td>
+                                <td><input type="radio" name="factor_consistency" value="4"></td>
+                                <td><input type="radio" name="factor_consistency" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td>Price</td>
+                                <td><input type="radio" name="factor_price" value="1"></td>
+                                <td><input type="radio" name="factor_price" value="2"></td>
+                                <td><input type="radio" name="factor_price" value="3"></td>
+                                <td><input type="radio" name="factor_price" value="4"></td>
+                                <td><input type="radio" name="factor_price" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td>Traceability</td>
+                                <td><input type="radio" name="factor_traceability" value="1"></td>
+                                <td><input type="radio" name="factor_traceability" value="2"></td>
+                                <td><input type="radio" name="factor_traceability" value="3"></td>
+                                <td><input type="radio" name="factor_traceability" value="4"></td>
+                                <td><input type="radio" name="factor_traceability" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td>Sustainability</td>
+                                <td><input type="radio" name="factor_sustainability" value="1"></td>
+                                <td><input type="radio" name="factor_sustainability" value="2"></td>
+                                <td><input type="radio" name="factor_sustainability" value="3"></td>
+                                <td><input type="radio" name="factor_sustainability" value="4"></td>
+                                <td><input type="radio" name="factor_sustainability" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td>Unique flavor profiles</td>
+                                <td><input type="radio" name="factor_unique_flavor" value="1"></td>
+                                <td><input type="radio" name="factor_unique_flavor" value="2"></td>
+                                <td><input type="radio" name="factor_unique_flavor" value="3"></td>
+                                <td><input type="radio" name="factor_unique_flavor" value="4"></td>
+                                <td><input type="radio" name="factor_unique_flavor" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td>Direct trade opportunities</td>
+                                <td><input type="radio" name="factor_direct_trade" value="1"></td>
+                                <td><input type="radio" name="factor_direct_trade" value="2"></td>
+                                <td><input type="radio" name="factor_direct_trade" value="3"></td>
+                                <td><input type="radio" name="factor_direct_trade" value="4"></td>
+                                <td><input type="radio" name="factor_direct_trade" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td>Storytelling / Origin appeal</td>
+                                <td><input type="radio" name="factor_storytelling" value="1"></td>
+                                <td><input type="radio" name="factor_storytelling" value="2"></td>
+                                <td><input type="radio" name="factor_storytelling" value="3"></td>
+                                <td><input type="radio" name="factor_storytelling" value="4"></td>
+                                <td><input type="radio" name="factor_storytelling" value="5"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="question">
+                    <label class="question-label">7. Are you open to working directly with producers/exporters in origin countries?</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="open_direct" value="Yes" required> Yes</label>
+                        <label class="option"><input type="radio" name="open_direct" value="No"> No</label>
+                        <label class="option depends"><input type="radio" name="open_direct" value="Depends"> Depends</label>
+                    </div>
+                    <textarea name="depends_details" class="depends-details" placeholder="If depends, please explain" rows="2"></textarea>
+                </div>
+                <div class="navigation">
+                    <button type="button" class="btn secondary prev-btn">Back</button>
+                    <button type="button" class="btn primary next-btn">Next</button>
+                </div>
+            </section>
+            <!-- Section 3: Perception and Interest in Yemeni Coffee -->
+            <section class="step" data-step="3">
+                <h2 class="section-title">3. Perception &amp; Interest in Yemeni Coffee</h2>
+                <div class="question">
+                    <label class="question-label">8. Are you familiar with Yemeni coffee?</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="familiar_yemen" value="Yes" required> Yes</label>
+                        <label class="option"><input type="radio" name="familiar_yemen" value="Somewhat"> Somewhat</label>
+                        <label class="option"><input type="radio" name="familiar_yemen" value="No"> No</label>
+                    </div>
+                </div>
+                <div class="question rating-table">
+                    <p class="question-label">9. If yes, rate your level of interest for each variety (1 = Not Interested, 5 = Very Interested, N/A = Not Familiar).</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Yemeni Mocha Type</th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>3</th>
+                                <th>4</th>
+                                <th>5</th>
+                                <th>N/A</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Each row: Mocha type; radio groups for interest level and NA option -->
+                            <tr>
+                                <td>Harazi</td>
+                                <td><input type="radio" name="interest_harazi" value="1"></td>
+                                <td><input type="radio" name="interest_harazi" value="2"></td>
+                                <td><input type="radio" name="interest_harazi" value="3"></td>
+                                <td><input type="radio" name="interest_harazi" value="4"></td>
+                                <td><input type="radio" name="interest_harazi" value="5"></td>
+                                <td><input type="radio" name="interest_harazi" value="NA"></td>
+                            </tr>
+                            <tr>
+                                <td>Matari</td>
+                                <td><input type="radio" name="interest_matari" value="1"></td>
+                                <td><input type="radio" name="interest_matari" value="2"></td>
+                                <td><input type="radio" name="interest_matari" value="3"></td>
+                                <td><input type="radio" name="interest_matari" value="4"></td>
+                                <td><input type="radio" name="interest_matari" value="5"></td>
+                                <td><input type="radio" name="interest_matari" value="NA"></td>
+                            </tr>
+                            <tr>
+                                <td>Khawlani</td>
+                                <td><input type="radio" name="interest_khawlani" value="1"></td>
+                                <td><input type="radio" name="interest_khawlani" value="2"></td>
+                                <td><input type="radio" name="interest_khawlani" value="3"></td>
+                                <td><input type="radio" name="interest_khawlani" value="4"></td>
+                                <td><input type="radio" name="interest_khawlani" value="5"></td>
+                                <td><input type="radio" name="interest_khawlani" value="NA"></td>
+                            </tr>
+                            <tr>
+                                <td>Ismaili</td>
+                                <td><input type="radio" name="interest_ismaili" value="1"></td>
+                                <td><input type="radio" name="interest_ismaili" value="2"></td>
+                                <td><input type="radio" name="interest_ismaili" value="3"></td>
+                                <td><input type="radio" name="interest_ismaili" value="4"></td>
+                                <td><input type="radio" name="interest_ismaili" value="5"></td>
+                                <td><input type="radio" name="interest_ismaili" value="NA"></td>
+                            </tr>
+                            <tr>
+                                <td>Hafashi</td>
+                                <td><input type="radio" name="interest_hafashi" value="1"></td>
+                                <td><input type="radio" name="interest_hafashi" value="2"></td>
+                                <td><input type="radio" name="interest_hafashi" value="3"></td>
+                                <td><input type="radio" name="interest_hafashi" value="4"></td>
+                                <td><input type="radio" name="interest_hafashi" value="5"></td>
+                                <td><input type="radio" name="interest_hafashi" value="NA"></td>
+                            </tr>
+                            <tr>
+                                <td>Anisi</td>
+                                <td><input type="radio" name="interest_anisi" value="1"></td>
+                                <td><input type="radio" name="interest_anisi" value="2"></td>
+                                <td><input type="radio" name="interest_anisi" value="3"></td>
+                                <td><input type="radio" name="interest_anisi" value="4"></td>
+                                <td><input type="radio" name="interest_anisi" value="5"></td>
+                                <td><input type="radio" name="interest_anisi" value="NA"></td>
+                            </tr>
+                            <tr>
+                                <td>Other</td>
+                                <td><input type="radio" name="interest_other" value="1"></td>
+                                <td><input type="radio" name="interest_other" value="2"></td>
+                                <td><input type="radio" name="interest_other" value="3"></td>
+                                <td><input type="radio" name="interest_other" value="4"></td>
+                                <td><input type="radio" name="interest_other" value="5"></td>
+                                <td><input type="radio" name="interest_other" value="NA"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <input type="text" name="other_mocha" class="other-input" placeholder="If other, please specify">
+                </div>
+                <div class="question">
+                    <label class="question-label">10. What is your current perception of Yemeni coffee? <span class="small-text">(Check all that apply)</span></label>
+                    <div class="options multi">
+                        <label class="option"><input type="checkbox" name="yemen_perception[]" value="Unique and complex flavor profiles"> Unique and complex flavor profiles</label>
+                        <label class="option"><input type="checkbox" name="yemen_perception[]" value="Expensive"> Expensive</label>
+                        <label class="option"><input type="checkbox" name="yemen_perception[]" value="Inconsistent quality"> Inconsistent quality</label>
+                        <label class="option"><input type="checkbox" name="yemen_perception[]" value="Rare and exclusive"> Rare and exclusive</label>
+                        <label class="option"><input type="checkbox" name="yemen_perception[]" value="Traditional/natural processing"> Traditional / natural processing</label>
+                        <label class="option"><input type="checkbox" name="yemen_perception[]" value="Difficult to source"> Difficult to source</label>
+                        <label class="option"><input type="checkbox" name="yemen_perception[]" value="Other"> Other</label>
+                    </div>
+                    <!-- Text field shown when "Other" is selected -->
+                    <input type="text" name="yemen_perception_other" class="other-input" placeholder="Please specify" />
+                </div>
+                <div class="question">
+                    <label class="question-label">11. If Yemeni coffee meets your quality, price and logistical expectations, how likely are you to consider importing it?</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="likelihood_import" value="Very Unlikely" required> Very Unlikely</label>
+                        <label class="option"><input type="radio" name="likelihood_import" value="Unlikely"> Unlikely</label>
+                        <label class="option"><input type="radio" name="likelihood_import" value="Neutral"> Neutral / Not Sure</label>
+                        <label class="option"><input type="radio" name="likelihood_import" value="Likely"> Likely</label>
+                        <label class="option"><input type="radio" name="likelihood_import" value="Very Likely"> Very Likely</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="question-label">13. Which flavour notes do your customers most frequently seek — and would you expect or hope to find in Yemeni Mocha coffees? <span class="small-text">(Check all that apply)</span></label>
+                    <div class="options multi">
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Floral"> Floral (e.g., jasmine, rose)</label>
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Fruity"> Fruity (e.g., berry, stone fruit)</label>
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Citrus"> Citrus (e.g., lemon, orange peel)</label>
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Chocolate"> Chocolate / Cocoa</label>
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Caramel"> Caramel / Brown sugar</label>
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Nutty"> Nutty</label>
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Spicy"> Spicy (e.g., cardamom, cinnamon)</label>
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Earthy"> Earthy / Herbal</label>
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Winey"> Winey / Fermented</label>
+                        <label class="option"><input type="checkbox" name="flavour_notes[]" value="Other"> Other</label>
+                    </div>
+                    <!-- Text field shown when "Other" is selected -->
+                    <input type="text" name="flavour_notes_other" class="other-input" placeholder="Please specify" />
+                </div>
+                <div class="navigation">
+                    <button type="button" class="btn secondary prev-btn">Back</button>
+                    <button type="button" class="btn primary next-btn">Next</button>
+                </div>
+            </section>
+            <!-- Section 4: Market Trends and Customer Preferences -->
+            <section class="step" data-step="4">
+                <h2 class="section-title">4. Market Trends &amp; Customer Preferences</h2>
+                <div class="question">
+                    <label class="question-label">14. What roast level is most popular among your customers?</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="popular_roast" value="Light roast" required> Light roast</label>
+                        <label class="option"><input type="radio" name="popular_roast" value="Medium roast"> Medium roast</label>
+                        <label class="option"><input type="radio" name="popular_roast" value="Dark roast"> Dark roast</label>
+                        <label class="option"><input type="radio" name="popular_roast" value="Depends"> Depends on origin / profile</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="question-label">15. Is there a strong demand for the following among your customer base? <span class="small-text">(Check all that apply)</span></label>
+                    <div class="options multi">
+                        <label class="option"><input type="checkbox" name="demand_factors[]" value="Ethical sourcing"> Ethical sourcing</label>
+                        <label class="option"><input type="checkbox" name="demand_factors[]" value="Organic certified coffee"> Organic certified coffee</label>
+                        <label class="option"><input type="checkbox" name="demand_factors[]" value="Direct trade relationships"> Direct trade relationships</label>
+                        <label class="option"><input type="checkbox" name="demand_factors[]" value="Rare and exotic origins"> Rare and exotic origins</label>
+                        <label class="option"><input type="checkbox" name="demand_factors[]" value="Traceability to farm level"> Traceability to farm level</label>
+                        <label class="option"><input type="checkbox" name="demand_factors[]" value="Sustainable/environmental impact"> Sustainable / environmental impact</label>
+                        <label class="option"><input type="checkbox" name="demand_factors[]" value="Other"> Others</label>
+                    </div>
+                    <!-- Text field shown when "Other" is selected -->
+                    <input type="text" name="demand_factors_other" class="other-input" placeholder="Please specify" />
+                </div>
+                <div class="question">
+                    <label class="question-label">16. What is your typical price range for purchasing green coffee? Please specify pricing basis per Kg.</label>
+                    <div class="sub-question">
+                        <label>Pricing basis:</label>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="pricing_basis" value="FOB" required> FOB (Free On Board)</label>
+                            <label class="option"><input type="radio" name="pricing_basis" value="Landed"> Landed</label>
+                        </div>
+                    </div>
+                    <div class="sub-question">
+                        <label>Price range:</label>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="price_range" value="<€7" required> Less than €7</label>
+                            <label class="option"><input type="radio" name="price_range" value="€7–€10"> €7–€10</label>
+                            <label class="option"><input type="radio" name="price_range" value="€10–€15"> €10–€15</label>
+                            <label class="option"><input type="radio" name="price_range" value="€15–€20"> €15–€20</label>
+                            <label class="option"><input type="radio" name="price_range" value=">€20"> Over €20</label>
+                            <label class="option"><input type="radio" name="price_range" value="Depends"> Depends on origin &amp; quality</label>
+                            <label class="option"><input type="radio" name="price_range" value="Other"> Others</label>
+                        </div>
+                        <!-- Text field shown when "Other" is selected -->
+                        <input type="text" name="price_range_other" class="other-input" placeholder="Please specify" />
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button type="button" class="btn secondary prev-btn">Back</button>
+                    <button type="button" class="btn primary next-btn">Next</button>
+                </div>
+            </section>
+            <!-- Section 5: Logistics and Supplier Expectations -->
+            <section class="step" data-step="5">
+                <h2 class="section-title">5. Logistics &amp; Supplier Expectations</h2>
+                <div class="question">
+                    <label class="question-label">17. What are your preferred logistics / shipping methods for receiving green coffee? <span class="small-text">(Select all that apply)</span></label>
+                    <div class="options multi">
+                        <label class="option"><input type="checkbox" name="shipping_methods[]" value="Direct shipment"> Direct shipment (origin to Norway)</label>
+                        <label class="option"><input type="checkbox" name="shipping_methods[]" value="European warehouse"> Through a European warehouse</label>
+                        <label class="option"><input type="checkbox" name="shipping_methods[]" value="Importer/distributor"> Through an importer / distributor</label>
+                        <label class="option"><input type="checkbox" name="shipping_methods[]" value="No preference"> No preference</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="question-label">18. What is your preferred shipment frequency for green coffee deliveries? (Select the option that best reflects your typical planning cycle)</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="shipment_frequency" value="Monthly" required> Monthly — Regular, consistent supply</label>
+                        <label class="option"><input type="radio" name="shipment_frequency" value="Bi-monthly"> Bi‑monthly (Every 2 months) — Balanced frequency for mid‑volume needs</label>
+                        <label class="option"><input type="radio" name="shipment_frequency" value="Quarterly"> Quarterly — Ideal for larger volume orders or seasonal planning</label>
+                        <label class="option"><input type="radio" name="shipment_frequency" value="Other"> Other</label>
+                    </div>
+                    <input type="text" name="shipment_frequency_other" class="other-input" placeholder="If other, please specify">
+                </div>
+                <div class="question">
+                    <label class="question-label">19. What is your ideal lead time from placing an order to receiving the coffee?</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="lead_time" value="<2 weeks" required> Less than 2 weeks</label>
+                        <label class="option"><input type="radio" name="lead_time" value="2–4 weeks"> 2–4 weeks</label>
+                        <label class="option"><input type="radio" name="lead_time" value="1–2 months"> 1–2 months</label>
+                        <label class="option"><input type="radio" name="lead_time" value="Flexible"> Flexible, depending on harvest and origin</label>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="question-label">20. What kind of support or services do you value most from a new green coffee supplier? <span class="small-text">(Check all that apply)</span></label>
+                    <div class="options multi">
+                        <label class="option"><input type="checkbox" name="supplier_services[]" value="Sample availability before purchase"> Sample availability before purchase</label>
+                        <label class="option"><input type="checkbox" name="supplier_services[]" value="Transparent communication"> Transparent communication</label>
+                        <label class="option"><input type="checkbox" name="supplier_services[]" value="Storytelling and marketing materials"> Storytelling &amp; marketing materials</label>
+                        <label class="option"><input type="checkbox" name="supplier_services[]" value="Logistics coordination"> Logistics coordination</label>
+                        <label class="option"><input type="checkbox" name="supplier_services[]" value="Quality guarantees"> Quality guarantees</label>
+                        <label class="option"><input type="checkbox" name="supplier_services[]" value="Training"> Training on brewing / roasting unfamiliar profiles</label>
+                        <label class="option"><input type="checkbox" name="supplier_services[]" value="Long-term partnership"> Long‑term partnership potential</label>
+                        <label class="option"><input type="checkbox" name="supplier_services[]" value="Other"> Others</label>
+                    </div>
+                    <input type="text" name="supplier_services_other" class="other-input" placeholder="If other, please specify">
+                </div>
+                </div>
+                <div class="question">
+                    <label class="question-label">21. What are your preferred packaging specifications for green coffee shipments? <span class="small-text">(Select all that apply)</span></label>
+                    <div class="options multi">
+                        <label class="option"><input type="checkbox" name="packaging[]" value="GrainPro-lined jute bags"> GrainPro‑lined jute bags (25&nbsp;kg or 60&nbsp;kg)</label>
+                        <label class="option"><input type="checkbox" name="packaging[]" value="High-barrier vacuum-sealed bags"> High‑barrier vacuum‑sealed bags (15–25&nbsp;kg)</label>
+                        <label class="option"><input type="checkbox" name="packaging[]" value="Standard jute sacks"> Standard jute sacks (non‑lined)</label>
+                        <label class="option"><input type="checkbox" name="packaging[]" value="Plastic-lined bags"> Plastic‑lined bags or triple‑layer bags</label>
+                        <label class="option"><input type="checkbox" name="packaging[]" value="Custom"> Custom packaging</label>
+                    </div>
+                    <input type="text" name="custom_packaging" class="other-input" placeholder="If custom, please specify">
+                </div>
+                <div class="navigation">
+                    <button type="button" class="btn secondary prev-btn">Back</button>
+                    <button type="button" class="btn primary next-btn">Next</button>
+                </div>
+            </section>
+            <!-- Section 6: Final Comments & Contact -->
+            <section class="step" data-step="6">
+                <h2 class="section-title">6. Final Comments &amp; Contact (Optional)</h2>
+                <div class="question">
+                    <label class="question-label">22. Would you like to receive more information or sample offers of Yemeni coffee?</label>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="receive_info" value="Yes" required> Yes</label>
+                        <label class="option"><input type="radio" name="receive_info" value="No"> No</label>
+                    </div>
+                </div>
+                <div class="question contact-details">
+                    <p class="question-label">23. If yes, please provide your contact details:</p>
+                    <div class="contact-grid">
+                        <div class="form-field">
+                            <label for="contact_name">Your Name</label>
+                            <input type="text" id="contact_name" name="contact_name" placeholder="Your Name">
+                        </div>
+                        <div class="form-field">
+                            <label for="business_name">Business Name</label>
+                            <input type="text" id="business_name" name="business_name" placeholder="Business Name">
+                        </div>
+                        <div class="form-field">
+                            <label for="role">Your Role / Position</label>
+                            <input type="text" id="role" name="role" placeholder="Role / Position">
+                        </div>
+                        <div class="form-field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Email">
+                        </div>
+                        <div class="form-field">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Phone Number">
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label class="question-label" for="additional_comments">24. Any additional thoughts or suggestions regarding Yemeni coffee or your sourcing needs?</label>
+                    <textarea id="additional_comments" name="additional_comments" rows="6" placeholder="Your comments, suggestions or questions..."></textarea>
+                </div>
+                <div class="navigation">
+                    <button type="button" class="btn secondary prev-btn">Back</button>
+                    <button type="submit" class="btn primary submit-btn">Submit</button>
+                </div>
+            </section>
+            <!-- Thank you screen
+             <section class="step" data-step="7">
+                <div class="thank-you">
+                    <h2>Thank You for Your Time and Insight</h2>
+                    <p>Your responses have been recorded. We appreciate your thoughtful feedback and look forward to sharing the distinct flavors of Yemeni coffee with you.</p>
+                    <p><strong>Arabian Felix Team</strong></p>
+                </div>
+            </section> -->
+            
+        </form>
+    </main>
+    <!-- Storytelling modal
+         <div id="storytelling-modal" class="modal" aria-labelledby="story-title" aria-hidden="true" role="dialog">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close">&times;</button>
+            <h2 id="story-title">Our Story</h2>
+            <h3>I. The Sacred Beginning (15th Century)</h3>
+            <p>In the highlands of Yemen — where terraced hillsides catch clouds like secrets and prayer spills into wind — a seed was sown. Coffee, or qahwa, was not discovered; it was cultivated with purpose. Here, among stone monasteries and Sufi lodges, monks brewed it not for commerce, but for communion. Each cup was a spiritual offering — brewed in silence, sipped in stillness, shared to awaken not just minds, but souls. It became the sacred rhythm of midnight devotion, a divine companion through whispered dhikr and desert meditation. This was the world's first coffee: born of soil, soul, and surrender.</p>
+            <h3>II. Whispers Across Oceans (17th Century)</h3>
+            <p>From the ancient port of Al‑Mokha, Yemen’s hand‑harvested beans — sun‑dried on rooftops, blessed by songs and seasons — began their journey across oceans. Royal courts in Istanbul, Paris, and Venice were enchanted by its complexity, unaware that Yemen’s wind‑carved terroir had shaped its magic. “Mocha” became myth. A word etched on golden café menus, spoken in hushed reverence across trade routes. Yet behind the fragrance was an untold truth: every bean held a name, a face, a village — now dissolved in anonymity. What Europe called luxury, Yemen called lineage.</p>
+            <h3>III. The Dispossession (18th–20th Century)</h3>
+            <p>The Industrial Age demanded yield over meaning. Colonial agents smuggled seedlings from Yemeni soil and planted them elsewhere, leaving behind scorched contracts and silenced farmers. By the 1800s, Yemen’s global share of coffee production had collapsed. New canals bypassed Mocha. Global markets erased origin, while middlemen erased memory. By the 20th century, Yemen’s voice — once the world's sole coffee bard — was muted under layers of poverty, war, and disconnection. A civilization’s sacred rhythm was replaced with factory drip. Mocha, the myth, remained. But the source was forgotten.</p>
+            <h3>IV. The Reawakening (2024)</h3>
+            <p>Arabian Felix™ rose not to capitalize on nostalgia, but to resurrect a buried sovereignty. Not branding — but breathing life back into a cultural pulse silenced by centuries of misrepresentation. In the misty heights of Dhamar, Haraz, and Bura’a, we reforge sacred partnerships — not contracts. Farmers are not suppliers, but storytellers. Our beans are traceable topographies — cultivated with reverence, sun‑dried with care, and encoded with dignity. Each bag is a restoration of voice. Each harvest, a healing.</p>
+            <h3>V. Today — A New Way Forward</h3>
+            <p>We are not exporters. We are curators of cultural continuity. Our team is a constellation: farmers, poets, educators, and mountain guides — all stewards of a terroir untouched by time. At 1800–2600m, our microlots produce rare heirloom varietals — including the newly rediscovered Yemenia — that defy modern homogeneity. Each sip is a sensory translation of mountain silence, carrying whispers of soil, altitude, and ancestry. This is regenerative trade. This is memory in motion.</p>
+            <h3>VI. From Yemen to Humanity</h3>
+            <p>Arabian Felix™ is more than coffee. It is a cultural counter‑narrative, a form of resistance, and an invitation. To the Nordic roasters chasing nuance, to the baristas tracing origin, to the drinkers longing for meaning — we offer more than flavor. We offer a return to sovereign storytelling. Luxury isn’t rarity. It’s relevance. And relevance begins with remembrance. In every cup we deliver: Legacy with clarity. Origin with honor. Trade with truth.</p>
+        </div>
+    </div> -->
+
+
+    <!-- About section -->
+   
+    <footer class="site-footer">
+        <p>&copy; <span id="year"></span> Arabian Felix. All rights reserved.</p>
+    </footer>
+    <script src="script.js" defer></script>
+</body>
+</html>

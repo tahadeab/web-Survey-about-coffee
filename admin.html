@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey Admin – Arabian Felix</title>
+  <!-- Reuse fonts from the survey site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Include jsPDF library for generating PDF downloads -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    /* Additional admin styling */
+    .admin-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .admin-card {
+      background: var(--light-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+      margin-top: 2rem;
+    }
+    .admin-card table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    .admin-card th,
+    .admin-card td {
+      padding: 0.5rem;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      vertical-align: top;
+      word-break: break-word;
+    }
+    .admin-card th {
+      background: rgba(0, 0, 0, 0.05);
+      text-align: left;
+    }
+    .hidden {
+      display: none;
+    }
+    .admin-card pre {
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1 class="brand-name">Arabian Felix</h1>
+      <p class="brand-tagline">Where Yemen’s Peaks Meet Norway’s Fjords</p>
+    </div>
+  </header>
+  <main class="admin-wrapper">
+    <div class="admin-card" id="login-card">
+      <h2 class="section-title">Admin Login</h2>
+      <form id="admin-login">
+        <div class="form-field">
+          <label for="admin-email">Email</label>
+          <input type="email" id="admin-email" name="admin-email" required placeholder="Email">
+        </div>
+        <div class="form-field" style="margin-top: 1rem;">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" name="admin-password" required placeholder="Password">
+        </div>
+        <button type="submit" class="btn primary" style="margin-top: 1.5rem;">Log In</button>
+      </form>
+    </div>
+    <div class="admin-card hidden" id="responses-card">
+      <h2 class="section-title">Survey Responses</h2>
+      <table id="responses-table">
+        <thead>
+          <!-- Added third column for download action -->
+          <tr><th>Timestamp</th><th>Response Data</th><th>Action</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; <span id="year-admin"></span> Arabian Felix. All rights reserved.</p>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set current year
+      const yearSpan = document.getElementById('year-admin');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+      const loginCard = document.getElementById('login-card');
+      const responsesCard = document.getElementById('responses-card');
+      const loginForm = document.getElementById('admin-login');
+      const tableBody = document.getElementById('responses-table').querySelector('tbody');
+      // Helper to create a PDF for an individual response
+      function downloadResponseAsPDF(item) {
+        // jsPDF is loaded via CDN and available on window.jspdf
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFontSize(16);
+        doc.text('Survey Response', 10, 10);
+        let y = 20;
+        // Iterate over the response data and print key/value pairs
+        for (const [key, value] of Object.entries(item.data)) {
+          doc.setFontSize(12);
+          // Convert arrays or objects to JSON strings for readability
+          const text = Array.isArray(value) || typeof value === 'object' ? JSON.stringify(value) : String(value);
+          doc.text(`${key}: ${text}`, 10, y);
+          y += 8;
+          // If y exceeds the page height, add a new page
+          if (y > 280) {
+            doc.addPage();
+            y = 20;
+          }
+        }
+        // Replace colon and whitespace in timestamp to create a safe filename
+        const safeTimestamp = item.timestamp.replace(/[:\s]/g, '-');
+        doc.save(`response-${safeTimestamp}.pdf`);
+      }
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('admin-email').value;
+        const password = document.getElementById('admin-password').value;
+        // Hard‑coded credentials for admin access
+        const ADMIN_EMAIL = 'zakarya.anas.alhadad@gmail.com';
+        const ADMIN_PASSWORD = 'P@$sw0rd.C0M';
+        if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+          alert('Invalid credentials.');
+          return;
+        }
+        // Load responses from localStorage
+        let responses = [];
+        try {
+          responses = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
+        } catch (parseErr) {
+          console.error('Error parsing stored responses:', parseErr);
+        }
+        // Populate the responses table. If using Netlify Forms, local storage will be empty
+        tableBody.innerHTML = '';
+        if (responses.length === 0) {
+          const row = document.createElement('tr');
+          const messageCell = document.createElement('td');
+          messageCell.colSpan = 3;
+          messageCell.innerHTML = '<p>No local responses found.</p><p><strong>Note:</strong> This survey uses Netlify Forms to store responses server‑side. Please log into your Netlify dashboard to view all form submissions.</p>';
+          row.appendChild(messageCell);
+          tableBody.appendChild(row);
+        } else {
+          responses.forEach(item => {
+            const row = document.createElement('tr');
+            // Timestamp cell
+            const tsCell = document.createElement('td');
+            tsCell.textContent = item.timestamp;
+            // Response data cell
+            const dataCell = document.createElement('td');
+            const pre = document.createElement('pre');
+            pre.textContent = JSON.stringify(item.data, null, 2);
+            dataCell.appendChild(pre);
+            // Action cell with a download button
+            const actionCell = document.createElement('td');
+            const btn = document.createElement('button');
+            btn.textContent = 'Download PDF';
+            btn.className = 'btn secondary';
+            btn.addEventListener('click', () => {
+              downloadResponseAsPDF(item);
+            });
+            actionCell.appendChild(btn);
+            // Append cells to row
+            row.appendChild(tsCell);
+            row.appendChild(dataCell);
+            row.appendChild(actionCell);
+            tableBody.appendChild(row);
+          });
+        }
+        loginCard.classList.add('hidden');
+        responsesCard.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

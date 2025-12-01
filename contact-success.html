@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Sent – Arabian Felix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: var(--brand-bg);
+        }
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .message-box {
+            background: rgba(255,255,255,0.8);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        .message-box h2 {
+            margin-top: 0;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--brand-primary);
+        }
+        .message-box p {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <h1 class="brand-name">Arabian Felix</h1>
+            <p class="brand-tagline">Where Yemen’s Peaks Meet Norway’s Fjords</p>
+        </div>
+    </header>
+    <main>
+        <div class="message-box">
+            <h2>Thank You!</h2>
+            <p>Your message has been received. Our team will be in touch shortly.</p>
+            <p><a href="/">Return to Home</a></p>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; <span id="year-success"></span> Arabian Felix. All rights reserved.</p>
+    </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const year = document.getElementById('year-success');
+        if (year) year.textContent = new Date().getFullYear();
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* تحسينات خاصة بالهواتف المحمولة */
+@media (max-width: 768px) {
+  /* تحسين العناوين */
+  section h2 {
+    font-size: 1.6rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  section p {
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* تحسين المسافات */
+  section {
+    padding: 2rem 1rem !important;
+  }
+
+  /* تحسين الشبكة */
+  .stories {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* تحسين الكروت */
+  .story {
+    padding: 1rem !important;
+  }
+
+  /* تحسين الصورة */
+  .story img {
+    width: 70px !important;
+    height: auto !important;
+  }
+
+  /* تحسين الأزرار */
+  button,
+  .contact-actions button {
+    padding: 1rem 2rem !important;
+    font-size: 1rem !important;
+    width: 100% !important;
+    max-width: 300px !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  /* تحسين النماذج */
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 1rem !important;
+    padding: 14px 16px !important;
+    border-radius: 8px !important;
+  }
+
+  .contact-form label {
+    font-size: 0.95rem !important;
+    margin-bottom: 0.4rem !important;
+    display: block !important;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* إخفاء العناصر الديكورية (لو موجودة) */
+  
+}
+
+/* تحسينات للأجهزة اللوحية */
+@media (min-width: 769px) and (max-width: 1024px) {
+  section h2 {
+    font-size: 2rem !important;
+  }
+
+  .stories {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+
+  .contact-form {
+    max-width: 90% !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* تحسينات للشاشات الصغيرة جداً */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px !important;
+  }
+
+  section h2 {
+    font-size: 1.3rem !important;
+  }
+
+  .contact-form {
+    padding: 1rem !important;
+    width: 100% !important;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 0.95rem !important;
+    padding: 12px !important;
+  }
+}
+
+/* تحسينات للتفاعل باللمس */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  .contact-actions button,
+  .contact-form input,
+  .contact-form textarea {
+    min-height: 48px !important;
+    font-size: 16px !important; /* منع التكبير التلقائي في iOS */
+  }
+
+  button:hover,
+  .contact-actions button:hover {
+    transform: none !important;
+  }
+}
+
+/* تحسينات لإمكانية الوصول */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* تحسينات للطباعة */
+@media print {
+  .coffee-bean,
+  .coffee-pattern,
+  button,
+  .contact-actions button {
+    display: none !important;
+  }
+
+  .contact-form {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}

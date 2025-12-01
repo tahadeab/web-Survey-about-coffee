@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You - Yemeni Coffee Heritage Survey</title>
+  <!-- Match fonts with index.html for consistent typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_react.css">
+  <link rel="stylesheet" href="responsive-improvements.css">
+  <link rel="stylesheet" href="mobile-specific.css">
+  <link rel="stylesheet" href="thankyou-responsive.css">
+  
+  <style>
+     body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Full‑screen background video */
+        video.thank-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.5; /* subtle overlay so text remains readable */
+            pointer-events: none;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+        .thank-you-message {
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .thank-you-message h2 {
+            margin-top: 0;
+        }
+    /* Custom styles for the coffee pattern and bean */
+    .coffee-pattern {
+      background-image: radial-gradient(circle at 20%, #d4af371a 2px, transparent 2px),
+                      radial-gradient(circle at 80%, #5d40371a 2px, transparent 2px);
+      background-position: 0 0, 20px 20px;
+      background-size: 40px 40px;
+    }
+    /* Animations */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+    .stagger-children > * {
+      animation: fadeInUp 0.6s ease-out;
+    }
+    .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+    .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+    .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+    .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+    .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  </style>
+</head>
+<body>
+  <video class="thank-video" autoplay loop muted playsinline>
+        <source src="assets/thankyou.mp4" type="video/mp4">
+        <!-- Fallback text -->
+        Your browser does not support the video tag.
+    </video>
+  <div class="min-h-screen relative overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10" style="background-image: url('src/assets/yemen-coffee-map.png');"></div>
+
+    <div class="absolute inset-0 coffee-pattern"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center px-4 pt-32 pb-16">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="mb-8 fade-in-up">
+          <!-- CheckCircle icon placeholder -->
+          <div class="w-24 h-24 text-accent mx-auto mb-6">✓</div>
+        </div>
+        <div class="stagger-children">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-coffee-dark mb-6 leading-tight" style="font-family: 'Playfair Display', serif;">
+            Thank You for Your
+            
+          </h1>
+          <p class="text-body text-coffee-light max-w-2xl mx-auto mb-8 leading-relaxed">
+            Your responses will help us craft offerings that truly match your brand's 
+            standard of excellence. We deeply appreciate the time you've invested in 
+            sharing your expertise with us.
+          </p>
+        </div>
+        <div class="form-luxury mb-12 text-left max-w-3xl mx-auto">
+          <h2 class="text-section text-coffee-dark mb-6 text-center">
+            Your Exclusive Benefits
+          </h2>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <span class="text-accent-foreground font-bold text-sm">10%</span>
+              </div>
+              <div>
+                <h3 class="text-subsection text-coffee-dark mb-2">
+                  Welcome Privilege
+                </h3>
+                <p class="text-small text-coffee-light">
+                  Enjoy a 10% discount on your first order when you decide to partner with us.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <!-- CheckCircle icon placeholder -->
+                <span class="text-accent-foreground">✓</span>
+              </div>
+              <div>
+                <h3 class="text-subsection text-coffee-dark mb-2">
+                  Priority Access
+                </h3>
+                <p class="text-small text-coffee-light">
+                  Be the first to access our rarest Yemeni micro-lots, reserved exclusively for discerning partners.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-luxury mb-12 text-left max-w-3xl mx-auto">
+          <h2 class="text-section text-coffee-dark mb-6 text-center">
+            What Happens Next?
+          </h2>
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-coffee-medium rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <span class="text-white font-bold text-sm">1</span>
+              </div>
+              <p class="text-body text-coffee-dark">
+                Our team will analyze your responses to understand your specific needs and preferences.
+              </p>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-coffee-medium rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <span class="text-white font-bold text-sm">2</span>
+              </div>
+              <p class="text-body text-coffee-dark">
+                We'll reach out within 5-7 business days with personalized recommendations and sample offerings.
+              </p>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-coffee-medium rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <span class="text-white font-bold text-sm">3</span>
+              </div>
+              <p class="text-body text-coffee-dark">
+                Together, we'll explore how Yemen's finest coffee heritage can enhance your offerings.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="form-luxury mb-12 text-center">
+          <h2 class="text-section text-coffee-dark mb-6">
+            Get in Touch
+          </h2>
+          <p class="text-body text-coffee-light mb-6">
+            Have questions or want to discuss your requirements immediately? 
+            We'd love to hear from you.
+          </p>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="flex flex-col items-center gap-2">
+              <!-- Mail icon placeholder -->
+              <div class="w-8 h-8 text-accent">📧</div>
+              <span class="text-small text-coffee-dark font-medium">Email</span>
+              <span class="text-small text-coffee-light">alhaisamyahmed@gmail.com</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <!-- Phone icon placeholder -->
+              <div class="w-8 h-8 text-accent">📞</div>
+              <span class="text-small text-coffee-dark font-medium">Phone</span>
+             <code dir="ltr"class="text-small text-coffee-light">+967 784 050 500</code>
+
+            </div>
+            
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up">
+          <button onclick="window.location.href='index.html'" class="btn-luxury">
+            Take Survey Again
+          </button>
+          <button onclick="window.print()" class="btn-gold">
+            Print Summary
+          </button>
+        </div>
+        <div class="mt-12 fade-in-up">
+          <p class="text-base md:text-lg text-coffee-medium italic" style="font-family: 'Crimson Text', serif;">
+            "From the ancient terraces of Yemen to your roastery — 
+            let's continue this 500-year journey of coffee excellence together."
+          </p>
+         <!--   <div class="footer">
+      <a href="pdf.html">About us </a> -->
+    </div>
+        </div>
+        
+      </div>
+      <section class="step active" data-step="0">
+         </section>
+                <section id="about" class="about-section" aria-labelledby="about-heading">
+                    <h2 id="about-heading">About Arabian Felix™</h2>
+                    <p>Arabian Felix™ exists to reconnect coffee’s origin with those who seek its meaning. Our mission is to revive Yemen’s once‑sacred coffee culture through regenerative trade and authentic storytelling. We partner directly with farmers in the highlands — not as suppliers, but as stewards of land and lore — to nurture heirloom varietals cultivated at elevations of 1,800–2,600 m. Each microlot we curate is traceable to the exact village and producer, ensuring transparency and dignity from tree to cup.</p>
+                    <p>Our small, multidisciplinary team — farmers, poets, educators and mountain guides — works in unison to ensure that every shipment carries more than flavour. We deliver heritage, context and hope. Together with Nordic roasters who prize nuance and narrative, we are weaving a new model of trade rooted in respect, equity and remembrance.</p>
+                </section>
+
+                <!--ggggggggggggggggggggggggggggggg-->
+                <section id="story-telling" class="story-telling-section" aria-labelledby="story-telling-heading">
+                    <h2 id="story-telling-heading">Story telling</h2>
+                    <section id="1" class="story1">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     
+                     <section id="2" class="story2">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     
+                     
+                     <section id="3" class="story3">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     
+                     <section id="4" class="story4">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     <section id="5" class="story5">
+                        <div class="image">
+                            <img src="assets/coffee-logo.png" alt="Arabian Felix">
+                        </div>
+                        <div class="content">
+                            <h2>Our Purpose</h2>
+                            <p>Arwa Yemeni Coffee was established as a way to share the rich Yemeni culture with. 
+                            As a family with deep roots in and fond memories of Yemen, we have a passion bringing 
+                            awareness and amplifying the beauty of our homeland.</p>
+                        </div>
+                     </section>
+                     
+                </section>
+                     <!-- Yemen section -->
+                     <section id="yemen" class="yemen-section" aria-labelledby="yemen-heading">
+                        <h2 id="yemen-heading">Why Yemeni coffee?  &amp; Tradition</h2>
+                         
+                        
+                        hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
+                        
+                        
+                    </section>
+            </section>
+    </div>
+  </div>
+ 
+</body>
+</html>
+

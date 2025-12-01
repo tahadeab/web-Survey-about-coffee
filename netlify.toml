@@ -1,0 +1,15 @@
+[build]
+# Directory with our serverless functions. This ensures Netlify recognizes and deploys
+# functions located in `netlify/functions` when we perform a manual deploy.
+functions = "netlify/functions"
+# The publish directory for our static site contents.
+publish = "."
+
+[[redirects]]
+# Allow function routes to work without being intercepted by SPA fallback.
+from = "/.netlify/functions/*"
+to = "/.netlify/functions/:splat"
+status = 200
+force = false
+
+# Removed SPA fallback redirect to ensure Netlify Functions routes are not intercepted.
